@@ -1,0 +1,23 @@
+@font-face {
+  font-family: 'Sora';
+  /* Ensure the path to your .ttf file is correct */
+  src: url('../fonts/Sora-VariableFont_wght.ttf') format('truetype-variations'),
+       url('../fonts/Sora-VariableFont_wght.ttf') format('truetype');
+  
+  /* Define the weight range supported by Sora (100 to 800) */
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+}
+
+h1 {
+  font-weight: 400; 
+}
+
+p {
+  font-weight: 300;
+}

@@ -1,0 +1,41 @@
+##
+description = "Default layout"
+==
+<!DOCTYPE html>
+<html>
+    <head>
+        {% partial 'site/meta' %}
+        <title>{{ this.page.title ?: placeholder('pageTitle') }}</title>
+
+        {{ vite([ 'assets/css/app.css', 'assets/scss/critical.scss', 'assets/scss/main.scss' ]) }}
+
+        {% styles %}
+    </head>
+    <body class="{{ 'page-'~this.page.id }}">
+
+        <!-- Header -->
+        {% partial 'site/header' %}
+
+        {% flash %}
+            <p
+                data-control="flash-message"
+                data-type="{{ type }}"
+                data-interval="5">
+                {{ message }}
+            </p>
+        {% endflash %}
+
+        <!-- Content -->
+        <main id="layout-content">
+            {% page %}
+        </main>
+
+        {% partial 'site/footer' %}
+
+        {% partial 'site/scripts' %}
+
+        {% scripts %}
+
+        {% framework extras %}
+    </body>
+</html>

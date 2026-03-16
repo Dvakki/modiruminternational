@@ -1,0 +1,39 @@
+{
+    "private": true,
+    "scripts": {
+        "dev": "npm run development",
+        "development": "mix",
+        "watch": "mix watch",
+        "watch-poll": "mix watch -- --watch-options-poll=1000",
+        "hot": "mix watch --hot",
+        "prod": "npm run production",
+        "production": "mix --production"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.2.1",
+        "gsap": "^3.14.2",
+        "laravel-mix": "^6.0.39",
+        "sass": "^1.45.0",
+        "sass-embedded": "^1.98.0",
+        "sass-loader": "^12.1.0",
+        "tailwindcss": "^4.2.1",
+        "vite": "^7.3.1"
+    },
+    "dependencies": {
+        "bootstrap": "^5.3.0",
+        "bootstrap-icons": "^1.10",
+        "codemirror": "^5.64.0",
+        "jquery": "^3.6.0",
+        "photoswipe": "^5.2.4",
+        "photoswipe-dynamic-caption-plugin": "^1.1.1",
+        "slick-carousel": "^1.8.1"
+    },
+    "name": "main",
+    "version": "1.0.0",
+    "description": "October CMS demo theme that demonstrates the basic core functionality and utilizes the accompanying demo plugin. It is a great theme to copy when building a site from scratch.",
+    "main": "webpack.config.js",
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module"
+}
