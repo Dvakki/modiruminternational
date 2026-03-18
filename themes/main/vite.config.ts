@@ -20,7 +20,7 @@ export default defineConfig({
     // Included assets will use this path as the base URL.
     base: isProduction
         ? `/themes/${themeName}/assets/build/`
-        : `/finncure/themes/${themeName}/assets/build/`,
+        : `/finncure-ocms/themes/${themeName}/assets/build/`,
     build: {
         rollupOptions: {
             input,

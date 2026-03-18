@@ -7,7 +7,9 @@ description = "Default layout"
         {% partial 'site/meta' %}
         <title>{{ this.page.title ?: placeholder('pageTitle') }}</title>
 
-        {{ vite([ 'assets/css/app.css', 'assets/scss/critical.scss', 'assets/scss/main.scss' ]) }}
+        {{ vite([ 'assets/css/app.css']) }}
+        {{ vite([ 'assets/scss/critical.scss' ]) }}
+        {{ vite([ 'assets/scss/main.scss' ]) }}
 
         {% styles %}
     </head>
