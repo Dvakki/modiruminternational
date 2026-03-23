@@ -38,4 +38,10 @@ export default defineConfig({
     plugins: [
         tailwindcss(),
     ],
+    resolve: {
+        alias: {
+        // Optional: alias if you want to import as "lenis"
+        'lenis': '@studio-freight/lenis'
+        },
+    },
 });

@@ -27,13 +27,7 @@ window.Swiper = Swiper;
 const isTouch = window.matchMedia('(max-width: 768px)').matches;
 
 if (!isTouch) {
-  const lenis = new Lenis({
-    duration: 1.4,
-    smoothWheel: true,
-    smoothTouch: false,
-    lerp: 0.08,
-    wheelMultiplier: 1,
-  });
+  const lenis = new Lenis({});
 
  lenis.on('scroll', ScrollTrigger.update)
 
@@ -42,10 +36,6 @@ if (!isTouch) {
   })
 
   gsap.ticker.lagSmoothing(0)
-
-  // Optional: expose globally (useful for debugging)
-  window.lenis = lenis;
-
 }
 
 ScrollTrigger.scrollerProxy(document.body, {
