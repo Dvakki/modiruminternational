@@ -2,10 +2,59 @@ title="Finncure | Home"
 url="/"
 layout="default"
 ==
-<section class="hero-section">
-    <h1 class="text-4xl font-bold mb-4">FinnCure: Next-Gen VLP Technology</h1>
-    <p class="text-lg text-gray-700">
-        Next-gen broad spectrum therapy. Virus-like particles for treating
-        and preventing pathogenic and non-pathogenic diseases.
-    </p>
+<section class="hero-section relative">
+    <div class="relative h-full w-full">
+        <img class="w-full h-full object-cover z-0 top-0 opacity-[.67] relative"
+            src="{{ 'home/microscope-background-blur.png'|media }}" alt="Blurred">
+
+        <svg class="mask-svg w-full h-full z-1 absolute top-0 pointer-events-none"
+            viewBox="0 0 500 500"
+            preserveAspectRatio="xMidYMid slice">
+
+        <defs>
+            <mask id="svg-mask-shape" maskUnits="userSpaceOnUse">
+                <g id="blob-wrapper">
+                    <path id="path1" fill="white"></path>
+                </g>
+            </mask>
+        </defs>
+
+        <image
+            class="pinned-masked-image"
+            href="{{ 'assets/images/microscope-background.png'|theme }}"
+            width="500"
+            height="500"
+            mask="url(#svg-mask-shape)"
+        />
+        </svg>
+        <div class="absolute w-full top-0 flex flex-col justify-start z-2">
+            <div class="h-screen flex flex-col justify-center relative px-[var(--x-padding)] py-[var(--y-padding)]">
+                <div class="flex flex-col justify-center h-full">
+                    <h1 class="text-4xl mb-4">FinnCure: Next-Gen <br>VLP Technology</h1>
+                    <p class="text-xl mt-10">
+                        Next-gen broad spectrum therapy. Virus-like particles for treating<br>
+                        and preventing pathogenic and non-pathogenic diseases.
+                    </p>
+                </div>
+                <div class="relative flex items-end justify-end">
+                    <p class="pr-5 uppercase text-xs">
+                        Scroll down
+                    </p>
+                    <div class="scroll-indicator"></div>
+                </div>  
+            </div>
+            <div
+                class="h-screen flex flex-col items-start justify-center relative px-[var(--x-padding)] py-[var(--y-padding)] ">
+                <h2 class="text-6xl mb-14">
+                    Smart Particles.<br>
+                    Safer Tomorrow.
+                </h2>
+                <p class="text-xl">
+                    Designing safe, and adaptable VLPs for diverse medical<br>
+                    applications - from disease prevention and<br>
+                    immunotherapy to targeted drug delivery.
+                </p>
+            </div>
+        </div>
+    </div>
 </section>
