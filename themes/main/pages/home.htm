@@ -4,56 +4,185 @@ layout="default"
 ==
 <section class="hero-section relative">
     <div class="relative h-full w-full">
-        <img class="w-full h-full object-cover z-0 top-0 opacity-[.67] relative"
+        <img class="w-full h-full object-cover z-0 top-0 opacity-[.67] absolute md:relative"
             src="{{ 'home/microscope-background-blur.png'|media }}" alt="Blurred">
 
-        <svg class="mask-svg w-full h-full z-1 absolute top-0 pointer-events-none"
-            viewBox="0 0 500 500"
+        <svg class="hidden lg:block mask-svg w-full h-full z-1 absolute top-0 pointer-events-none" viewBox="0 0 500 500"
             preserveAspectRatio="xMidYMid slice">
 
-        <defs>
-            <mask id="svg-mask-shape" maskUnits="userSpaceOnUse">
-                <g id="blob-wrapper">
-                    <path id="path1" fill="white"></path>
-                </g>
-            </mask>
-        </defs>
+            <defs>
+                <mask id="svg-mask-shape" maskUnits="userSpaceOnUse">
+                    <g id="blob-wrapper">
+                        <path id="heroBlob" fill="white"></path>
+                    </g>
+                </mask>
+            </defs>
 
-        <image
-            class="pinned-masked-image"
-            href="{{ 'assets/images/microscope-background.png'|theme }}"
-            width="500"
-            height="500"
-            mask="url(#svg-mask-shape)"
-        />
+            <image class="pinned-masked-image" href="{{ 'assets/images/microscope-background.png'|theme }}" width="500"
+                height="500" mask="url(#svg-mask-shape)" />
         </svg>
-        <div class="absolute w-full top-0 flex flex-col justify-start z-2">
-            <div class="h-screen flex flex-col justify-center relative px-[var(--x-padding)] py-[var(--y-padding)]">
+        <div class="relative md:absolute w-full top-0 flex flex-col justify-start z-2">
+            <div class="xl:h-screen mt-20 xl:mt-0 flex flex-col justify-center relative px-[var(--x-padding)] py-[var(--y-padding)]">
                 <div class="flex flex-col justify-center h-full">
-                    <h1 class="text-4xl mb-4">FinnCure: Next-Gen <br>VLP Technology</h1>
-                    <p class="text-xl mt-10">
-                        Next-gen broad spectrum therapy. Virus-like particles for treating<br>
+                    <h1 class="text-4xl lg:text-6xl 2xl:text-8xl mb-5 lg:mb-10">FinnCure: Next-Gen <br class="hidden md:block">VLP Technology</h1>
+                    <p class="text-bas lg:text-xl text-pretty">
+                        Next-gen broad spectrum therapy. Virus-like particles for treating<br class="hidden md:block">
                         and preventing pathogenic and non-pathogenic diseases.
                     </p>
                 </div>
-                <div class="relative flex items-end justify-end">
+                <div class="relative hidden lg:flex items-end justify-end">
                     <p class="pr-5 uppercase text-xs">
                         Scroll down
                     </p>
                     <div class="scroll-indicator"></div>
-                </div>  
+                </div>
             </div>
-            <div
-                class="h-screen flex flex-col items-start justify-center relative px-[var(--x-padding)] py-[var(--y-padding)] ">
-                <h2 class="text-6xl mb-14">
+            <div class="xl:h-screen flex flex-col items-start justify-center relative px-[var(--x-padding)] py-[var(--y-padding)] ">
+                <h2 class="text-3xl lg:text-5xl 2xl:text-6xl mb-5 lg:mb-10">
                     Smart Particles.<br>
                     Safer Tomorrow.
                 </h2>
-                <p class="text-xl">
+                <p class="text-bas lg:text-xl text-pretty mb-5 lg:mb-10">
                     Designing safe, and adaptable VLPs for diverse medical<br>
                     applications - from disease prevention and<br>
                     immunotherapy to targeted drug delivery.
                 </p>
+                <a href="javascript:;" class="btn uppercase border-[1px] px-15 py-5 bg-white">
+                    Discover More
+
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="overflow-hidden py-15 border-y-[1px] border-gray-300">
+        {% partial 'marquee/marquee' size="250" filter="grayscale" %}
+    </div>
+</section>
+
+<section class="py-[var(--y-padding)]">
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+        <div class="mb-10 lg:mb-0">
+            <div class="relative w-full">
+                <svg class="w-full h-full overflow-visible" viewBox="0 0 1000 900" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <mask id="aboutMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0"
+                            width="1000" height="900">
+
+                            <!-- FULLY HIDDEN -->
+                            <rect x="0" y="0" width="1000" height="900" fill="black" />
+
+                            <!-- VISIBLE AREA -->
+                            <path id="aboutBlob" fill="white" />
+
+                        </mask>
+
+                    </defs>
+
+                    <image class="w-full h-full" href="{{ 'home/finncure-1-3-1.jpg'|media }}" x="0" y="0" width="1000" height="900"
+                        preserveAspectRatio="xMidYMid slice" mask="url(#aboutMask)" />
+
+                </svg>
+
+            </div>
+        </div>
+        <div class="flex items-center px-[var(--x-padding)]">
+            <div class="flex flex-col items-start justify-center relative">
+                <h2 class="text-5xl leading-[1.2em] mb-10">
+                    Delivering the Future of<br class="hidden 2xl:block"> Targeted Medicine
+                </h2>
+                <p class="text-base mb-5 text-pretty">
+                    We develop a novel technology platform for creating synthetic virus-like particles that mimic viral
+                    behavior without using actual viruses. These particles:
+                </p>
+                <ul class="mb-2">
+                    <li class="mb-3">
+                        <div class="flex items-center">
+                            <img class="" width="8" height="9" src="{{ 'globals/list-bullet.png'|media }}"
+                                alt="list bullet">
+                            <a href="javascript:;" class="font-bold ml-4">
+                                Block pathogens
+                            </a>
+                        </div>
+                    </li>
+                    <li class="mb-3">
+                        <div class="flex items-center">
+                            <img width="8" height="9" src="{{ 'globals/list-bullet.png'|media }}" alt="list bullet">
+                            <a href="javascript:;" class="font-bold ml-4">
+                                Stimulate immune responses
+                            </a>
+                        </div>
+                    </li>
+                    <li class="mb-3">
+                        <div class="flex items-center">
+                            <img width="8" height="9" src="{{ 'globals/list-bullet.png'|media }}" alt="list bullet">
+                            <a href="javascript:;" class="font-bold ml-4">
+                                Carry therapeutic compounds
+                            </a>
+                        </div>
+                    </li>
+                    <li class="mb-3">
+                        <div class="flex items-center">
+                            <img width="8" height="9" src="{{ 'globals/list-bullet.png'|media }}" alt="list bullet">
+                            <a href="javascript:;" class="font-bold ml-4">
+                                Enable multi-pathogen immune stimulation
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <p class="text-base mb-5 text-pretty">
+                    Our platform supports fast customization, making it suitable for both existing treatments and future
+                    health threats.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pb-[var(--y-padding)] px-[var(--x-padding)] flex justify-center">
+    <div class="container">
+        <div class="flex flex-col mb-20">
+            <h6 class="text-sm !text-[var(--primary-color-light)] uppercase mb-5">
+                BREAKTROUGH VALIDATION OF VLP TECHNOLOGY
+            </h6>
+            <hr class="border-[var(--border-color)] mb-5">
+            <h2 class="text-5xl leading-[1.2em] mb-5">
+                Targeted Delivery. Real Results.
+            </h2>
+            <p class="text-base text-pretty">
+                Safe, effective, and fast-acting--our VLPs protect cells and deliver therapies precisely where needed.
+            </p>
+        </div>
+        <div class="xl:h-[70vh] rounded-3xl relative overflow-hidden">
+            <div class="h-full flex items-end justify-end">
+                <div class="bg-[#555555B5] opacity-[.5] absolute top-0 left-0 w-full h-full z-1"></div>
+                <img loading="lazy" class="absolute top-0 left-0 object-cover w-full h-full parallax-image scale-[1.1]" data-parallax="30" data-delay="0" src="{{ 'home/home-2.jpg'|media }}" alt="VLP Technology">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 z-2 relative px-[var(--x-padding)] lg:px-15 py-[var(--y-padding)] align-items-center">
+                    <div class="flex items-center justify-center col-auto lg:col-start-3 lg:col-span-5 xl:col-start-7 xl:col-span-3 py-10 px-5 md:p-10 bg-[linear-gradient(0deg,rgba(227,205,204,.41)_0,rgba(154,191,199,.41)_100%)] backdrop-filter-[blur(7.8px)] rounded-xl">
+                        <div class="flex flex-col align-items-center">
+                            <span class="text-5xl text-white mb-5">
+                                *72% +
+                            </span>
+                            <hr class="border-[rgba(255,255,255,.4)] mb-5">
+                            <p class="text-white text-right text-lg">
+                                virus blocking<br> Virus blocking efficacy validated for at least 6 hours by Tebu-Bio Finance
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center col-auto lg:col-start-8 lg:col-span-5 xl:col-start-10 xl:col-span-3 py-10 px-5 md:p-10 bg-[linear-gradient(0deg,rgba(227,205,204,.41)_0,rgba(154,191,199,.41)_100%)] backdrop-filter-[blur(7.8px)] rounded-xl">
+                        <div class="flex flex-col">
+                            <span class="text-5xl text-white w-fit mb-5">
+                                *72h +
+                            </span>
+                            <hr class="border-[rgba(255,255,255,.4)] mb-5">
+                            <p class="text-white text-right text-lg">
+                                cell viability<br> Non-toxic even at extremly large doses<br> (hundreds of µg/ml)
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

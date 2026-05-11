@@ -1,3 +1,35 @@
-.hero-section {
-    
+.btn {
+    border-color: var(--primary-color);
+    border-style: solid;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.marquee {
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+
+    &__track {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+    }
+
+    &__item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-weight: 700;
+        text-transform: uppercase;
+
+        // Responsive but never too small
+        font-size: clamp(2rem, 8vw, 6.3rem);
+        line-height: 1;
+
+        &.__big {
+            font-size:  clamp(4rem, 12vw, 10rem);
+        }
+    }
 }
