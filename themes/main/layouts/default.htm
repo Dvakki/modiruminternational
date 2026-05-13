@@ -1,43 +1,33 @@
-##
 description = "Default layout"
+
+[sitePicker]
 ==
 <!DOCTYPE html>
 <html>
     <head>
-        {% partial 'site/meta' %}
-        <title>{{ this.page.title ?: placeholder('pageTitle') }}</title>
-
-        {{ vite([ 'assets/css/app.css']) }}
-        {{ vite([ 'assets/scss/critical.scss' ]) }}
-        {{ vite([ 'assets/scss/main.scss' ]) }}
-
-        {% styles %}
+        {% partial 'site/head/head-meta' %}
+        {% partial 'site/head/head-styles' %}
+        {% partial 'site/head/analytics-code' %}
     </head>
-    <body class="{{ 'page-'~this.page.id }}">
+    <body class="page-{{ this.page.id }} reveal-anim bg-[var(--primary-mid)]">
+
+        {% partial 'site/preloader' %}
 
         <!-- Header -->
-        {% partial 'site/header' %}
-
-        {% flash %}
-            <p
-                data-control="flash-message"
-                data-type="{{ type }}"
-                data-interval="5">
-                {{ message }}
-            </p>
-        {% endflash %}
+        <header class="site-header dark" id="main-header">
+            {% partial 'site/header' %}
+        </header>
 
         <!-- Content -->
-        <main id="layout-content">
+        <section id="layout-content">
             {% page %}
-        </main>
+        </section>
 
-        {% partial 'site/footer' %}
+        <!-- Footer -->
+        <footer id="layout-footer">
+            {% partial 'site/footer' %}
+        </footer>
 
         {% partial 'site/scripts' %}
-
-        {% scripts %}
-
-        {% framework extras %}
     </body>
 </html>

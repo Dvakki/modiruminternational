@@ -1,16 +1,196 @@
-<header class="site-header px-[var(--x-padding)] fixed flex justify-between items-center top-0 left-0 w-full z-999">
-    <a class=" relative d-block" href="{{ 'home'|page }}">
-        <img class="max-w-[250px] h-auto" src="{{ 'globals/finncure-logo-black.png'|media }}" alt="Finncure Logo">
+<div class="2xl:container section-padding--x xl:!px-[3rem] header--wrapper py-[1rem] lg:py-0 relative z-[1]">
+    <a href="{{ 'home'|page }}" class="header-logo justify-self-start relative flex items-center">
+        <img class="logo-big visible" src="{{ 'globals/logo-light.svg'|media }}" alt="Modirum | Gespi">
+        {# <img class="logo-big visible" src="{{ 'globals/50-gespi-header.svg'|media }}" alt="Modirum | Gespi"> #}
+        <div class="absolute left-0 gespi-logo--small" data-path="{{ 'assets/js/gespi-logo--small.json'|theme }}"></div>
     </a>
-    <nav class="flex items-center gap-10 py-7">
-        <a class="text-sm text-black" href="{{ 'home'|page }}">Home</a>
-        <a class="text-sm text-black" href="{{ 'technology'|page }}">About</a>
-        <a class="text-sm text-black" href="{{ 'pipeline'|page }}">VLP</a>
-        <a class="text-sm text-black" href="{{ 'team'|page }}">Careers</a>
-        <a class="text-sm text-black" href="{{ 'team'|page }}">News</a>
+    <nav class="main-navigation hidden lg:block">
+        <ul class="menu-list">
+            <li class="list--item">
+                <a href="{{ 'company'|page }}" class="list--link">Company</a>
+            </li>
+            <li class="list--item dropdown-parent">
+                <a href="javascript:;" class="list--link dropdown-parent--link">Products</a>
+                <div class="dropdown-menu">
+                    <ul class="hover-opacity flex flex-col gap-[.5rem] relative z-[1]">
+                        <li class="dropdown-item">
+                            <a class="dropdown-link flex gap-[2rem] justify-between" href="{{ 'products/command-control'|page }}">
+                                Command & Control
+                                <span class="icon icon--arrow flex items-center justify-center">
+                                    {% partial 'icons/arrow-right--icon' %}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item">
+                            <a class="dropdown-link flex gap-[2rem] justify-between" href="{{ 'products/air-systems'|page }}">
+                                Air Systems
+                                <span class="icon icon--arrow flex items-center justify-center">
+                                    {% partial 'icons/arrow-right--icon' %}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item">
+                            <a class="dropdown-link flex gap-[2rem] justify-between" href="{{ 'products/naval-systems'|page }}">
+                                Naval Systems
+                                <span class="icon icon--arrow flex items-center justify-center">
+                                    {% partial 'icons/arrow-right--icon' %}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item">
+                            <a class="dropdown-link flex gap-[2rem] justify-between" href="{{ 'products/ammunition'|page }}">
+                                    Ammunition
+                                <span class="icon icon--arrow flex items-center justify-center">
+                                    {% partial 'icons/arrow-right--icon' %}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item">
+                            <a class="dropdown-link flex gap-[2rem] justify-between" href="{{ 'products/communication-systems'|page }}">
+                                Communication Systems
+                                <span class="icon icon--arrow flex items-center justify-center">
+                                    {% partial 'icons/arrow-right--icon' %}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item">
+                            <a class="dropdown-link flex gap-[2rem] justify-between" href="{{ 'products/power-systems'|page }}">
+                                Power Systems
+                                <span class="icon icon--arrow flex items-center justify-center">
+                                    {% partial 'icons/arrow-right--icon' %}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item">
+                            <a class="dropdown-link flex gap-[2rem] justify-between" href="{{ 'products/emc-testing'|page }}">
+                                EMC Testing
+                                <span class="icon icon--arrow flex items-center justify-center">
+                                    {% partial 'icons/arrow-right--icon' %}
+                                </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item">
+                            <a class="dropdown-link flex gap-[2rem] justify-between" href="{{ 'products/engineering-services'|page }}">
+                                Engineering & Services
+                                <span class="icon icon--arrow flex items-center justify-center">
+                                    {% partial 'icons/arrow-right--icon' %}
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="list--item">
+                <a href="{{ 'careers'|page }}" class="list--link">Careers</a>
+            </li>
+            <li class="list--item">
+                <a href="{{ "news/index"|page }}" class="list--link">News</a>
+            </li>
+        </ul>
     </nav>
-    <div class="flex">
-        <a class="rounded-[4px] bg-white flex items-center justify-center px-8 py-3 border-[1px] text-black text-sm"
-            href="javascript:;">Get in touch</a>
+
+    
+    <div class="nav-right justify-self-end hidden lg:flex items-center gap-10">
+        <div class="hover-blob-wrap flex items-center justify-center">
+            <a href="{{ 'contact'|page }}" class="hover-blob-container gespi-cta btn-bg-gradient rounded-[var(--btn-border-radius)] inline-block p-size">
+                <div class="hover-blob--inner rounded-[var(--btn-border-radius)] relative z-[11] flex w-fit">
+                    <span class="btn-bg-gradient2 absolute top-0 left-0 w-full h-full z-[1] rounded-[var(--btn-border-radius)]"></span>
+                    <span class="btn-text relative !z-[12]">
+                        Contact Us
+                    </span>
+                    <div class="blob blob--btn z-[-1]"></div>
+                    <div class="fakeblob z-[-1]"></div>
+                </div>
+            </a>
+        </div>
+        <div class="menu-list language-switcher">
+            <div class="list--item dropdown-parent">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="list--link dropdown-parent--link">{{ this.site.code|upper }}</span>
+                    <img class="icon z-[3]" src="{{ 'globals/chevron.svg'|media }}" alt="accordion arrow" style="max-width: 10px;">
+                </div>
+                <div class="dropdown-menu">
+                    {% for site in sitePicker.sites %}
+                        {% if site.code != this.site.code %}
+                            <a class="dropdown-link"
+                            href="{{ site.url }}">
+                                {{ site.code|upper }}
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
     </div>
-</header>
+    <button class="menuBtn justify-self-end block lg:hidden">
+        <span class="line line1"></span>
+        <span class="line line2"></span>
+        <span class="line line3"></span>
+    </button>
+</div>
+
+<nav class="mobile-navigation slide-menu block lg:hidden" id="mobile-menu">
+    <ul class="slide-menu__submenu flex flex-col">
+        <li>
+            <div class="list--link-cont flex border-b-[1px] border-[var(--primary-darker)]">
+                <a href="javascript:;" class="list--link w-full !border-r-0">Company</a>
+            </div>
+        </li>
+        <li class="flex list--link-cont">
+            <div class="w-full flex">
+                <a class="list--link w-full">Products</a>
+            </div>
+            <a class="text-white !flex items-center justify-center">
+                <i class="las la-arrow-right"></i>
+            </a>
+
+            <ul class="flex flex-col gap-[.5rem] !overflow-y-auto max-h-[90vh]" data-lenis-prevent data-lenis-prevent-wheel>
+                <li class="flex list--link-cont">
+                    <a href="javascript:;" class="w-full !flex items-center justify-center gap-[1.5rem] list--link w-full slide-menu__backlink slide-menu__control !border-l-[0]" data-action="back">
+                        <i class="text-white las la-arrow-left !px-[0]"></i>
+                        <span class="">Products</span>
+                    </a>
+                </li>
+                <li class="flex list--link-cont">
+                    <a class="list--link w-full !border-r-0" href="javascript:;" target="_blank">Command & Control</a>
+                </li>
+                <li class="flex list--link-cont">
+                    <a class="list--link w-full !border-r-0" href="javascript:;" target="_blank">Air Systems</a>
+                </li>
+                <li class="flex list--link-cont">
+                    <a class="list--link w-full !border-r-0" href="javascript:;" target="_blank">Naval Systems</a>
+                </li>
+                <li class="flex list--link-cont">
+                    <a class="list--link w-full !border-r-0" href="javascript:;" target="_blank">Ammunition</a>
+                </li>
+                <li class="flex list--link-cont">
+                    <a class="list--link w-full !border-r-0" href="javascript:;" target="_blank">Communication Systems</a>
+                </li>
+                <li class="flex list--link-cont">
+                    <a class="list--link w-full !border-r-0" href="javascript:;" target="_blank">Power Systems</a>
+                </li>
+                <li class="flex list--link-cont">
+                    <a class="list--link w-full !border-r-0" href="javascript:;" target="_blank">EMC Testing</a>
+                </li>
+                <li class="flex list--link-cont">
+                    <a class="list--link w-full !border-r-0" href="javascript:;" target="_blank">Engineering & Services</a>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <div class="list--link-cont flex border-b-[1px] border-[var(--primary-darker)]">
+                <a href="{{ 'careers'|page }}" class="list--link w-full !border-r-0">Careers</a>
+            </div>
+        </li>
+        <li>
+            <div class="list--link-cont flex border-b-[1px] border-[var(--primary-darker)]">
+                <a href="{{ "news/index"|page }}" class="list--link w-full !border-r-0">News</a>
+            </div>
+        </li>
+        <li>
+            <div class="list--link-cont flex border-b-[1px] border-[var(--primary-darker)]">
+                <a href="{{ 'contact'|page }}" class="list--link w-full !border-r-0">Contact Us</a>
+            </div>
+        </li>
+    </ul>       
+</nav>
